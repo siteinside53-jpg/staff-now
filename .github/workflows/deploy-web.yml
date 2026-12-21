@@ -4,17 +4,18 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/deploy-web.yml'
       - 'apps/web/**'
       - 'packages/**'
   schedule:
     # Κάθε 6 ώρες: rebuild ώστε να μπαίνουν στο sitemap/SEO οι νέες αγγελίες
-    - cron: '0 */6 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 # Ένα ανέβασμα τη φορά: το εξάωρο ξαναχτίσιμο δεν προσπερνάει ένα push που
 # τρέχει ήδη (αλλιώς μπορεί να «κερδίσει» το παλιότερο).
 concurrency:
-  group: ${{ github.workflow }}
+  group: staffnow-pages-production
   cancel-in-progress: false
 
 jobs:
