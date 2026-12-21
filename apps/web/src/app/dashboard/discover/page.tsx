@@ -1,6 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { PublicWorkersList } from '@/components/marketing/public-workers-list';
+import { PublicJobsList } from '@/components/marketing/public-jobs-list';
 import { useAuth } from '@/lib/auth-context';
 import { api } from '@/lib/api';
 import { toast } from 'sonner';
@@ -123,6 +126,40 @@ async function fetchAllPages(
 }
 
 export default function DiscoverPage() {
+  const { user, loading } = useAuth();
+  if (loading || !user) return <Spinner className="mx-auto my-20 h-8 w-8" />;
+  if (user.role === 'admin') return <AdminDiscovery />;
+  return <MemberDiscovery key={user.id + user.role} />;
+}
+
+function AdminDiscovery() {
+  const { locale } = useLocale();
+  const en = locale === 'en';
+  const [jobs, setJobs] = useState(false);
+  return (
+    <section className="mx-auto max-w-6xl space-y-5 px-4 py-6">
+      <h1 className="text-2xl font-bold">{en ? 'Discover' : 'Εύρεση'}</h1>
+      <p className="text-sm text-gray-600">
+        {en ? 'Admin preview of public listings' : 'Προβολή δημόσιων καταχωρίσεων ως διαχειριστής'}
+      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        {[en ? 'Workers' : 'Εργαζόμενοι', en ? 'Jobs' : 'Αγγελίες'].map((label, index) => (
+          <button key={label} type="button" aria-pressed={jobs === Boolean(index)}
+            onClick={() => setJobs(Boolean(index))}
+            className="rounded-xl bg-gray-100 px-4 py-2 font-semibold text-gray-800 aria-pressed:bg-blue-600 aria-pressed:text-white">
+            {label}
+          </button>
+        ))}
+        <Link className="text-sm font-semibold text-blue-700 underline" href={jobs ? '/admin/jobs' : '/admin/workers'}>
+          {en ? 'Manage records' : 'Διαχείριση καταχωρίσεων'}
+        </Link>
+      </div>
+      {jobs ? <PublicJobsList /> : <PublicWorkersList />}
+    </section>
+  );
+}
+
+function MemberDiscovery() {
   const t = useT();
   const { locale } = useLocale();
   const labels = useLabels();
