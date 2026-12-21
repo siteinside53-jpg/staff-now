@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'StaffNow – Βρες Προσωπικό & Δουλειά σε Κάθε Κλάδο | Άμεσο Match',
+    default: 'StaffNow – Βρες Προσωπικό & Δουλειά σε Κάθε Κλάδο',
     template: '%s | StaffNow',
   },
   description:

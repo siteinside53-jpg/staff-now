@@ -143,7 +143,6 @@ function CategorizedFilter({
                     )}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="text-xs text-gray-400 tabular-nums">{cat.count}</span>
                     <svg
                       className={`h-3.5 w-3.5 text-gray-400 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                       fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
@@ -167,9 +166,6 @@ function CategorizedFilter({
                         className={`h-4 w-4 rounded border-gray-300 ${a.check}`}
                       />
                       <span className="flex-1 truncate">{o.label}</span>
-                      {o.count != null && (
-                        <span className="text-xs text-gray-400 tabular-nums">{o.count}</span>
-                      )}
                     </label>
                   ))}
                 </div>
@@ -272,9 +268,6 @@ function FilterGroups({
                         className={`h-4 w-4 rounded border-gray-300 ${a.check}`}
                       />
                       <span className="flex-1 truncate">{o.label}</span>
-                      {o.count != null && (
-                        <span className="text-xs text-gray-400 tabular-nums">{o.count}</span>
-                      )}
                     </label>
                   ))}
                   {opts.length === 0 && (
@@ -346,7 +339,6 @@ export function FilteredListLayout({
       {/* Count row + mobile filter button */}
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="text-sm text-gray-500">
-          <span className="font-bold text-gray-900">{resultCount}</span>{' '}
           {resultCount === 1 ? resultNoun[0] : resultNoun[1]}
         </p>
         <div className="flex items-center gap-2">

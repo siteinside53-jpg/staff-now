@@ -1,20 +1,16 @@
 import Link from 'next/link';
-import { LiveBadge } from '@/components/marketing/live-badge';
-import { LiveCounters } from '@/components/marketing/live-counters';
-import { ActivityMarquee } from '@/components/marketing/activity-marquee';
 import { LiveWorkersHeroCard, LiveWorkersPanel, LiveJobsPanel } from '@/components/marketing/live-workers';
 import { HeroGradient } from '@/components/marketing/hero-gradient';
 import { AllJobsIndex } from '@/components/marketing/all-jobs-index';
 import { heroPhotos } from '@/lib/hero-photos';
 import { HowItWorksTabs } from '@/components/marketing/how-it-works-tabs';
-import { TrustBar } from '@/components/marketing/trust-bar';
 import { SwipeTeaser } from '@/components/marketing/swipe-teaser';
 import { UrgentShifts } from '@/components/marketing/urgent-shifts';
 import { DownloadAppBadges, AppPromoImage } from '@/components/marketing/download-app-badges';
 import { Tr } from '@/i18n/locale-provider';
 
 export const metadata = {
-  title: { absolute: 'StaffNow – Βρες Προσωπικό & Δουλειά σε Κάθε Κλάδο | Άμεσο Match' },
+  title: { absolute: 'StaffNow – Βρες Προσωπικό & Δουλειά σε Κάθε Κλάδο' },
   description:
     'Πλατφόρμα swipe-style που συνδέει εργοδότες & εργαζόμενους σε όλους τους κλάδους. Δες τον μισθό πριν κάνεις αίτηση. Μίλα απευθείας με τον άλλον, χωρίς μεσάζοντες.',
   alternates: { canonical: '/' },
@@ -62,13 +58,6 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-20 sm:px-6 sm:pt-8 sm:pb-28 lg:px-8 lg:pt-10 lg:pb-36">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
-              {/* Προσωρινά κρυμμένο: αόρατο αλλά κρατάει τη θέση του ώστε να ΜΗΝ μετακινηθεί
-                  ο τίτλος/κείμενο. Όταν η πλατφόρμα έχει κίνηση, αφαίρεσε το `invisible` (ή
-                  βάλε `visible`) από το wrapper για να ξαναεμφανιστεί. */}
-              <div className="invisible mb-6" aria-hidden="true">
-                <LiveBadge />
-              </div>
-
               <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.1]">
                 <Tr k="home.hero.title1" />
                 <br />
@@ -96,14 +85,6 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Η κάρτα με τις αγγελίες μένει ΜΟΝΟ στον υπολογιστή, επίτηδες.
-                  Τη δοκιμάσαμε και στο κινητό: εκεί δεν χωράει, κοβόταν στη μέση
-                  και χάλαγε την πρώτη οθόνη. Στο κινητό οι αγγελίες φαίνονται
-                  ούτως ή άλλως λίγο πιο κάτω, σε ολόκληρο πλάτος. */}
-
-              <div className="mt-8 lg:mt-10">
-                <LiveCounters />
-              </div>
             </div>
 
             <div className="hidden lg:block">
@@ -112,12 +93,6 @@ export default function HomePage() {
           </div>
         </div>
       </HeroGradient>
-
-      {/* ====== TRUST BAR (πραγματικοί αριθμοί) ====== */}
-      <TrustBar />
-
-      {/* ====== ACTIVITY MARQUEE ====== */}
-      <ActivityMarquee />
 
       {/* ====== SWIPE TEASER (δοκίμασε πριν την εγγραφή) ====== */}
       <SwipeTeaser />

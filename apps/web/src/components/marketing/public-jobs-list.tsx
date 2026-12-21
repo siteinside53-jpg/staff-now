@@ -5,9 +5,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { AuthGatePopup } from './auth-gate-popup';
 import { DetailModal } from './detail-modal';
 import { FilteredListLayout, type FilterGroup, type FilterCategory } from './filtered-list-layout';
-import { BrowseStatBand } from './browse-hero';
 import { WORKER_JOB_ROLE_GROUPS } from '@staffnow/config';
-import { buildCityCategories, matchesCitySelection, normText, splitLocation } from '@/lib/location';
+import { buildCityCategories, matchesCitySelection, normText } from '@/lib/location';
 import { API_URL } from '@/lib/config';
 import { ShareJob } from '@/components/share-job';
 import { useT, useLocale } from '@/i18n/locale-provider';
@@ -277,34 +276,6 @@ export function PublicJobsList() {
       );
   }, [items, query, sel]);
 
-  // Όλα από τις ΠΡΑΓΜΑΤΙΚΕΣ αγγελίες. Ο μέσος μισθός υπολογίζεται μόνο από
-  // μηνιαίες αγγελίες — αλλιώς θα ανακατεύαμε €/ώρα με €/μήνα και το νούμερο
-  // θα ήταν ψέμα.
-  const bandStats = useMemo(() => {
-    const out: { label: string; value: string; color: string }[] = [];
-    const dayAgo = Date.now() - 86_400_000;
-    const fresh = items.filter((j) => j.createdAtMs > dayAgo).length;
-    const monthly = items.filter((j) => j.salaryType === 'monthly' && (j.salaryMin || j.salaryMax));
-    // Μετράει ΠΟΛΕΙΣ, όχι γραφές: «Αθήνα», «Αθηνα» και «Athens » είναι μία.
-    const cities = new Set(
-      items.map((j) => norm(splitLocation(j.locationRaw).city)).filter(Boolean),
-    ).size;
-    if (fresh > 0) out.push({ label: t('lists.jobs.newToday'), value: String(fresh), color: 'text-emerald-600' });
-    if (monthly.length > 0) {
-      const avg =
-        monthly.reduce((s, j) => s + (j.salaryMin && j.salaryMax ? (j.salaryMin + j.salaryMax) / 2 : (j.salaryMin ?? j.salaryMax ?? 0)), 0) /
-        monthly.length;
-      out.push({
-        label: t('lists.jobs.avgMonthly'),
-        value: `${Math.round(avg).toLocaleString(locale === 'en' ? 'en-GB' : 'el-GR')}€`,
-        color: 'text-orange-600',
-      });
-    }
-    if (cities > 0) out.push({ label: t('lists.jobs.areas'), value: String(cities), color: 'text-cyan-600' });
-    return out;
-  }, [items, t, locale]);
-
-  // Στοίβα λογοτύπων: πραγματικές επιχειρήσεις από τα πρώτα αποτελέσματα.
   const stack = useMemo(() => filtered.slice(0, 5), [filtered]);
 
   function toggle(group: string, value: string) {
@@ -347,18 +318,12 @@ export function PublicJobsList() {
         resultCount={filtered.length}
         resultNoun={[t('lists.jobs.resultOne'), t('lists.jobs.resultMany')]}
       >
-        {/* Ίδια δομή με το δείγμα, τίμιο κείμενο: μετράμε τις πραγματικές αγγελίες. */}
         {stack.length > 0 && (
           <div className="mb-4 overflow-hidden rounded-3xl bg-gradient-to-br from-orange-500 via-red-500 to-pink-600 p-5 text-white shadow-lg">
             <p className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-white/90">
               🆕 {t('lists.jobs.openPositions')}
             </p>
             <p className="mt-1 text-lg font-black leading-tight">{t('lists.jobs.businessesLooking')}</p>
-            <p className="mt-0.5 text-sm text-white/80">
-              {filtered.length === 1
-                ? t('lists.jobs.activeOne')
-                : t('lists.jobs.activeMany', { n: filtered.length })}
-            </p>
             <div className="mt-3 flex -space-x-3">
               {stack.map((j) =>
                 j.logo ? (
@@ -379,16 +344,10 @@ export function PublicJobsList() {
                   </div>
                 ),
               )}
-              {filtered.length > stack.length && (
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/90 bg-white/20 text-[11px] font-bold backdrop-blur">
-                  +{filtered.length - stack.length}
-                </div>
-              )}
             </div>
           </div>
         )}
 
-        <BrowseStatBand stats={bandStats} />
 
         {filtered.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-10 text-center">

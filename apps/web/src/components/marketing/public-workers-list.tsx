@@ -5,9 +5,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { AuthGatePopup } from './auth-gate-popup';
 import { DetailModal } from './detail-modal';
 import { FilteredListLayout, type FilterGroup, type FilterCategory } from './filtered-list-layout';
-import { BrowseStatBand } from './browse-hero';
 import { WORKER_JOB_ROLE_GROUPS } from '@staffnow/config';
-import { buildCityCategories, matchesCitySelection, normText, splitLocation } from '@/lib/location';
+import { buildCityCategories, matchesCitySelection, normText } from '@/lib/location';
 import { API_URL } from '@/lib/config';
 import { useT, useLocale } from '@/i18n/locale-provider';
 import { roleLabelFor } from '@/i18n/labels';
@@ -266,23 +265,6 @@ export function PublicWorkersList() {
     return list;
   }, [items, query, sel]);
 
-  // Όλα τα νούμερα βγαίνουν από τα ΠΡΑΓΜΑΤΙΚΑ προφίλ που μόλις κατέβηκαν.
-  // Δεν φουσκώνουμε τίποτα και δεν δείχνουμε νούμερο που δεν υπάρχει.
-  const bandStats = useMemo(() => {
-    const out: { label: string; value: string; color: string }[] = [];
-    const now = items.filter((w) => w.availability === 'immediate').length;
-    const ver = items.filter((w) => w.verified).length;
-    // Μετράει ΠΟΛΕΙΣ, όχι γραφές: «Αθήνα», «Αθηνα» και «Athens » είναι μία.
-    const cities = new Set(
-      items.map((w) => norm(splitLocation(w.locationRaw).city)).filter(Boolean),
-    ).size;
-    if (now > 0) out.push({ label: t('lists.workers.availableNowStat'), value: String(now), color: 'text-emerald-600' });
-    if (ver > 0) out.push({ label: t('lists.workers.verifiedStat'), value: String(ver), color: 'text-blue-600' });
-    if (cities > 0) out.push({ label: t('lists.workers.areasStat'), value: String(cities), color: 'text-purple-600' });
-    return out;
-  }, [items, t]);
-
-  // Στοίβα avatar: πραγματικές φωτογραφίες από τα πρώτα αποτελέσματα.
   const stack = useMemo(() => filtered.slice(0, 5), [filtered]);
 
   function toggle(group: string, value: string) {
@@ -336,11 +318,6 @@ export function PublicWorkersList() {
               ⚡ {t('lists.workers.availableNowBadge')}
             </p>
             <p className="mt-1 text-lg font-black leading-tight">{t('lists.workers.tagline')}</p>
-            <p className="mt-0.5 text-sm text-white/80">
-              {filtered.length === 1
-                ? t('lists.workers.activeOne')
-                : t('lists.workers.activeMany', { n: filtered.length })}
-            </p>
             <div className="mt-3 flex -space-x-3">
               {stack.map((w) =>
                 w.photo ? (
@@ -361,16 +338,10 @@ export function PublicWorkersList() {
                   </div>
                 ),
               )}
-              {filtered.length > stack.length && (
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/90 bg-white/20 text-[11px] font-bold backdrop-blur">
-                  +{filtered.length - stack.length}
-                </div>
-              )}
             </div>
           </div>
         )}
 
-        <BrowseStatBand stats={bandStats} />
 
         {filtered.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-10 text-center">

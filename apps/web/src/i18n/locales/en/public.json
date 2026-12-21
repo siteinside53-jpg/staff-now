@@ -55,7 +55,7 @@
     "team": {
       "eyebrow": "The founder",
       "title": "The person behind StaffNow",
-      "subtitle": "StaffNow is built by its founder, with one mission: find staff or a job in minutes.",
+      "subtitle": "StaffNow connects employers and workers.",
       "bios": {
         "eu": "Former staffing industry executive with 15+ years of experience. Envisioned StaffNow to solve the long-standing problem of finding staff."
       }
@@ -1212,10 +1212,10 @@
     "daysAgo": "{n} days ago"
   },
   "jobsIndex": {
-    "title": "Open positions ({n})",
+    "title": "Open positions",
     "subtitle": "Every listing has its own page — salary, perks and contact details.",
     "seeAll": "See all positions →",
-    "moreJobs": "+ {n} more positions"
+    "moreJobs": "More jobs"
   },
   "browseHero": {
     "onlineNow": "online now"
@@ -1271,7 +1271,7 @@
     "clear": "Clear",
     "filters": "Filters",
     "close": "Close",
-    "seeResults": "See {n} {noun}",
+    "seeResults": "View results",
     "specialtySearchPlaceholder": "Search specialty…",
     "allSpecialties": "All specialties",
     "cities": "Cities",

@@ -255,21 +255,21 @@
   "home": {
     "hero": {
       "title1": "Find a job or find staff",
-      "title2": "in minutes.",
+      "title2": "that fits.",
       "sub1": "The platform that connects",
       "subBusinesses": "businesses",
       "subWith": "with",
       "subWorkers": "workers",
       "sub2": "— in every industry.",
-      "subSwipe": "Swipe, match & get started",
-      "sub3": ". No waiting around.",
+      "subSwipe": "Swipe to show interest",
+      "sub3": ".",
       "findStaff": "Find staff",
       "findJob": "Find a job"
     },
     "forBusinesses": {
       "badge": "For Businesses",
       "title1": "Find reliable staff",
-      "title2": "in minutes, not weeks",
+      "title2": "for your team",
       "text": "Short on staff and losing time to job ads? With StaffNow you find rated workers near you — in every industry.",
       "f1Title": "Direct communication",
       "f1Text": "As soon as you match, talk straight away via chat or video call — no middlemen.",
@@ -306,7 +306,7 @@
       "title2Highlight": "soon",
       "text1": "Find a job or staff directly",
       "text2": "from your phone.",
-      "text3": "Swipe, match and get in touch instantly",
+      "text3": "Swipe, match and chat",
       "text4": "— wherever you are.",
       "appStoreAria": "App Store — available soon",
       "googlePlayAria": "Google Play — available soon",
@@ -315,8 +315,8 @@
       "getItOn": "GET IT ON",
       "stat1Title": "Free",
       "stat1Sub": "For workers",
-      "stat2Title": "In minutes",
-      "stat2Sub": "Candidate matching",
+      "stat2Title": "Chat",
+      "stat2Sub": "After a match",
       "stat3Title": "Nationwide",
       "stat3Sub": "All of Greece",
       "stat4Title": "Secure",
@@ -324,7 +324,7 @@
       "promoAlt": "A business and a worker meet through StaffNow"
     },
     "finalCta": {
-      "title": "Get started for free in 30 seconds",
+      "title": "Start for free",
       "text": "No credit card. No commitments. Just get started.",
       "secure": "Your data is safe & encrypted"
     },
@@ -373,7 +373,7 @@
     },
     "cta": {
       "title": "Start Your Search for Free",
-      "text": "Create your profile in under 2 minutes and start receiving offers from businesses.",
+      "text": "Create your profile and choose the roles you want.",
       "register": "Sign Up as a Worker",
       "howItWorks": "How It Works"
     }
@@ -384,7 +384,7 @@
     "features": {
       "fastPosting": {
         "title": "Fast Job Posting",
-        "description": "Post a job in under 2 minutes. Choose the role, location, hours and salary."
+        "description": "Post a job with the role, location, hours and salary."
       },
       "aiMatching": {
         "title": "AI Matching",
@@ -421,7 +421,7 @@
     },
     "cta": {
       "title": "Start Finding Staff Today",
-      "text": "Create a free account and post your first job in under 5 minutes.",
+      "text": "Create a free account and post your first job.",
       "register": "Sign Up as a Business",
       "plans": "See Plans"
     }
@@ -432,7 +432,7 @@
     "steps": {
       "1": {
         "title": "Sign Up",
-        "description": "Create a free account as a business or a worker. Signing up takes less than a minute."
+        "description": "Sign up for free as an employer or worker."
       },
       "2": {
         "title": "Complete Your Profile",
@@ -457,7 +457,7 @@
     },
     "cta": {
       "title": "Get Started Now - It's Free",
-      "text": "Create an account and find what you're looking for in minutes.",
+      "text": "Create a profile to chat after a match.",
       "register": "Sign Up for Free",
       "plans": "See Plans"
     }
@@ -580,8 +580,8 @@
     "tabWorker": "For Workers",
     "business": {
       "s1Title": "Post a job",
-      "s1Desc": "Describe the role in under a minute. Role, location, pay — done.",
-      "s2Title": "Get suggestions in minutes",
+      "s1Desc": "Add the role, location and pay.",
+      "s2Title": "Explore suggested profiles",
       "s2Desc": "Our AI recommends the most suitable candidates near you — already rated.",
       "s3Title": "Choose & Get Started",
       "s3Desc": "Send a message, agree terms and start working together. No red tape."
@@ -645,10 +645,10 @@
       "monthly": "€/month"
     },
     "gate": {
-      "seenJobs": "You've seen {seen} of {total} jobs",
-      "seenWorkers": "You've seen {seen} of {total} profiles",
-      "moreJobs": "{n} more jobs are waiting for you. Sign up to see them all and express interest.",
-      "moreWorkers": "{n} more profiles are waiting for you. Sign up to see them all and get in touch.",
+      "seenJobs": "Interested in a role?",
+      "seenWorkers": "Found a suitable candidate?",
+      "moreJobs": "Sign up to express interest.",
+      "moreWorkers": "Sign up to connect.",
       "registerJobs": "Sign up to express interest and let businesses find you.",
       "registerWorkers": "Sign up to contact candidates and post a job.",
       "cta": "Sign up for free →",
@@ -670,7 +670,7 @@
     "eyebrow": "New · Urgent shift",
     "title1": "Need someone tonight?",
     "title2": "Not in two weeks.",
-    "text": "One shift, not a job opening. Post the time and the pay — find someone within minutes. No CVs, no commitment.",
+    "text": "Post a shift with the hours and pay so workers can express interest.",
     "noneActive": "There is no active shift right now — this is what they look like",
     "business": "Business",
     "today": "TODAY",

@@ -498,9 +498,6 @@ export function SwipeTeaser() {
                       >
                         ✕
                       </button>
-                      <span className="text-xs font-medium text-gray-400">
-                        {Math.min(seen + 1, total)} / {total}
-                      </span>
                       <button
                         onClick={() => commit('right')}
                         aria-label={t('swipeTeaser.like')}
