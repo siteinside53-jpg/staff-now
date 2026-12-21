@@ -51,6 +51,7 @@ jobs:
 
   deploy:
     name: Deploy Web to Cloudflare Pages
+    if: github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
     steps:
@@ -73,6 +74,19 @@ jobs:
           NEXT_PUBLIC_API_URL: https://staffnow-api-production.siteinside53.workers.dev
           NEXT_PUBLIC_APP_URL: https://staffnow.gr
           NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ secrets.STRIPE_PUBLISHABLE_KEY }}
+
+      - name: Verify export and current main before publishing
+        working-directory: apps/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s out/index.html
+          test -s out/tasknow.html || test -s out/tasknow/index.html
+          latest="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo "::error::main has changed. Refusing stale deployment."
+            exit 1
+          fi
 
       - name: Deploy to Cloudflare Pages
         working-directory: apps/web
