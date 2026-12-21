@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ActivityMarquee } from '@/components/marketing/activity-marquee';
 import { LiveWorkersHeroCard, LiveWorkersPanel, LiveJobsPanel } from '@/components/marketing/live-workers';
 import { HeroGradient } from '@/components/marketing/hero-gradient';
 import { AllJobsIndex } from '@/components/marketing/all-jobs-index';
@@ -93,6 +94,8 @@ export default function HomePage() {
           </div>
         </div>
       </HeroGradient>
+
+      <ActivityMarquee />
 
       {/* ====== SWIPE TEASER (δοκίμασε πριν την εγγραφή) ====== */}
       <SwipeTeaser />
